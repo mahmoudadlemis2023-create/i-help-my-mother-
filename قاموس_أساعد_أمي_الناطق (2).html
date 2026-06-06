@@ -1,0 +1,778 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>قاموس أُسَاعِدُ أُمِّي الناطق</title>
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;900&family=Amiri:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --gold: #D4A017;
+    --gold-light: #FFF3CC;
+    --gold-dark: #9A6F00;
+    --teal: #0F6E56;
+    --teal-light: #E1F5EE;
+    --coral: #D85A30;
+    --coral-light: #FAECE7;
+    --purple: #534AB7;
+    --purple-light: #EEEDFE;
+    --blue: #185FA5;
+    --blue-light: #E6F1FB;
+    --green: #3B6D11;
+    --green-light: #EAF3DE;
+    --bg: #FFFDF5;
+    --card-bg: #FFFFFF;
+    --text: #2C2A1A;
+    --muted: #7A6F50;
+    --border: rgba(180,160,80,0.25);
+    --shadow: 0 4px 24px rgba(100,80,20,0.10);
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'Tajawal', sans-serif;
+    background: var(--bg);
+    background-image:
+      radial-gradient(circle at 20% 20%, rgba(212,160,23,0.07) 0%, transparent 50%),
+      radial-gradient(circle at 80% 80%, rgba(15,110,86,0.07) 0%, transparent 50%);
+    color: var(--text);
+    min-height: 100vh;
+    direction: rtl;
+  }
+
+  /* HEADER */
+  header {
+    background: linear-gradient(135deg, #1A3C34 0%, #0F6E56 50%, #1A3C34 100%);
+    padding: 2.5rem 2rem 2rem;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+
+  header::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.04'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+  }
+
+  .header-title {
+    font-family: 'Amiri', serif;
+    font-size: clamp(2.5rem, 6vw, 4rem);
+    font-weight: 700;
+    color: #FFD700;
+    text-shadow: 0 2px 20px rgba(0,0,0,0.3);
+    letter-spacing: 2px;
+    margin-bottom: 0.5rem;
+    position: relative;
+  }
+
+  .header-subtitle {
+    font-size: 1.1rem;
+    color: rgba(255,255,255,0.85);
+    font-weight: 400;
+    margin-bottom: 1.5rem;
+  }
+
+  .header-badge {
+    display: inline-block;
+    background: rgba(255,215,0,0.2);
+    border: 1.5px solid rgba(255,215,0,0.5);
+    color: #FFD700;
+    padding: 0.4rem 1.2rem;
+    border-radius: 100px;
+    font-size: 0.85rem;
+    font-weight: 500;
+  }
+
+  /* SEARCH */
+  .search-container {
+    max-width: 640px;
+    margin: 2rem auto 0;
+    padding: 0 1.5rem;
+    position: relative;
+  }
+
+  .search-input {
+    width: 100%;
+    padding: 1rem 3.5rem 1rem 1.5rem;
+    border: 2px solid var(--gold);
+    border-radius: 100px;
+    font-family: 'Tajawal', sans-serif;
+    font-size: 1.05rem;
+    background: white;
+    color: var(--text);
+    outline: none;
+    transition: box-shadow 0.2s;
+    direction: rtl;
+    text-align: right;
+  }
+
+  .search-input:focus { box-shadow: 0 0 0 4px rgba(212,160,23,0.2); }
+
+  .search-icon {
+    position: absolute;
+    left: 2.5rem;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 1.3rem;
+    color: var(--gold-dark);
+  }
+
+  /* NAV TABS */
+  .tabs-wrapper {
+    max-width: 900px;
+    margin: 2rem auto 0;
+    padding: 0 1.5rem;
+  }
+
+  .tabs {
+    display: flex;
+    gap: 0.75rem;
+    overflow-x: auto;
+    padding-bottom: 0.5rem;
+    scrollbar-width: none;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+
+  .tabs::-webkit-scrollbar { display: none; }
+
+  .tab-btn {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.65rem 1.4rem;
+    border-radius: 100px;
+    border: 2px solid transparent;
+    background: white;
+    cursor: pointer;
+    font-family: 'Tajawal', sans-serif;
+    font-size: 0.95rem;
+    font-weight: 500;
+    color: var(--muted);
+    transition: all 0.2s;
+    white-space: nowrap;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+  }
+
+  .tab-btn .tab-icon { font-size: 1.2rem; }
+
+  .tab-btn:hover {
+    border-color: var(--gold);
+    color: var(--gold-dark);
+    transform: translateY(-1px);
+  }
+
+  .tab-btn.active {
+    color: white;
+    border-color: transparent;
+    box-shadow: 0 4px 16px rgba(0,0,0,0.2);
+  }
+
+  .tab-btn[data-tab="nouns"].active { background: var(--blue); }
+  .tab-btn[data-tab="verbs"].active { background: var(--teal); }
+  .tab-btn[data-tab="adjectives"].active { background: var(--purple); }
+  .tab-btn[data-tab="opinions"].active { background: var(--coral); }
+  .tab-btn[data-tab="connectors"].active { background: var(--green); }
+
+  /* MAIN CONTENT */
+  .main {
+    max-width: 900px;
+    margin: 2rem auto 4rem;
+    padding: 0 1.5rem;
+  }
+
+  .section { display: none; animation: fadeUp 0.3s ease; }
+  .section.active { display: block; }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(12px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* SECTION HEADER */
+  .section-header {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    margin-bottom: 1.5rem;
+    padding: 1.2rem 1.5rem;
+    border-radius: 16px;
+    color: white;
+  }
+
+  .section-header.nouns { background: linear-gradient(135deg, #185FA5, #378ADD); }
+  .section-header.verbs { background: linear-gradient(135deg, #0F6E56, #1D9E75); }
+  .section-header.adjectives { background: linear-gradient(135deg, #534AB7, #7F77DD); }
+  .section-header.opinions { background: linear-gradient(135deg, #993C1D, #D85A30); }
+  .section-header.connectors { background: linear-gradient(135deg, #3B6D11, #639922); }
+
+  .section-header-icon { font-size: 2.5rem; }
+  .section-header h2 { font-size: 1.5rem; font-weight: 700; }
+  .section-header p { font-size: 0.88rem; opacity: 0.85; }
+
+  /* WORD GRID */
+  .word-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: 1rem;
+  }
+
+  /* WORD CARD */
+  .word-card {
+    background: white;
+    border-radius: 16px;
+    padding: 1.2rem 1rem;
+    text-align: center;
+    cursor: pointer;
+    transition: all 0.25s;
+    border: 2px solid transparent;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.08);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .word-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 4px;
+    border-radius: 16px 16px 0 0;
+    transition: opacity 0.2s;
+    opacity: 0;
+  }
+
+  .word-card:hover { transform: translateY(-4px); box-shadow: 0 8px 28px rgba(0,0,0,0.14); }
+  .word-card:hover::before { opacity: 1; }
+  .word-card.playing { border-color: var(--gold); box-shadow: 0 0 0 4px rgba(212,160,23,0.2); }
+
+  .nouns-section .word-card::before { background: linear-gradient(90deg, #185FA5, #378ADD); }
+  .verbs-section .word-card::before { background: linear-gradient(90deg, #0F6E56, #1D9E75); }
+  .adjectives-section .word-card::before { background: linear-gradient(90deg, #534AB7, #7F77DD); }
+  .opinions-section .word-card::before { background: linear-gradient(90deg, #993C1D, #D85A30); }
+  .connectors-section .word-card::before { background: linear-gradient(90deg, #3B6D11, #639922); }
+
+  .word-emoji {
+    font-size: 2.8rem;
+    display: block;
+    margin-bottom: 0.6rem;
+    line-height: 1;
+    filter: drop-shadow(0 2px 4px rgba(0,0,0,0.1));
+    transition: transform 0.2s;
+  }
+
+  .word-card:hover .word-emoji { transform: scale(1.15) rotate(-5deg); }
+  .word-card.playing .word-emoji { animation: bounce 0.6s ease; }
+
+  @keyframes bounce {
+    0%, 100% { transform: scale(1); }
+    30% { transform: scale(1.3) rotate(-8deg); }
+    60% { transform: scale(0.9) rotate(4deg); }
+  }
+
+  .word-arabic {
+    font-family: 'Amiri', serif;
+    font-size: 1.6rem;
+    font-weight: 700;
+    color: var(--text);
+    margin-bottom: 0.2rem;
+    display: block;
+    direction: rtl;
+  }
+
+  .word-english {
+    font-size: 0.82rem;
+    color: var(--muted);
+    font-weight: 500;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+    margin-bottom: 0.8rem;
+    display: block;
+  }
+
+  .word-example {
+    font-size: 0.82rem;
+    color: #5A6A80;
+    background: var(--blue-light);
+    border-radius: 8px;
+    padding: 0.4rem 0.6rem;
+    font-style: italic;
+    direction: rtl;
+    text-align: right;
+    line-height: 1.5;
+    border-right: 3px solid #378ADD;
+    margin-bottom: 0.8rem;
+  }
+
+  .nouns-section .word-example { background: var(--blue-light); border-color: #378ADD; }
+  .verbs-section .word-example { background: var(--teal-light); border-color: #1D9E75; }
+  .adjectives-section .word-example { background: var(--purple-light); border-color: #7F77DD; }
+  .opinions-section .word-example { background: var(--coral-light); border-color: #D85A30; }
+  .connectors-section .word-example { background: var(--green-light); border-color: #639922; }
+
+  .speak-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    padding: 0.45rem 1.1rem;
+    border-radius: 100px;
+    border: none;
+    font-family: 'Tajawal', sans-serif;
+    font-size: 0.82rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s;
+    letter-spacing: 0.3px;
+  }
+
+  .nouns-section .speak-btn { background: var(--blue-light); color: var(--blue); }
+  .verbs-section .speak-btn { background: var(--teal-light); color: var(--teal); }
+  .adjectives-section .speak-btn { background: var(--purple-light); color: var(--purple); }
+  .opinions-section .speak-btn { background: var(--coral-light); color: var(--coral); }
+  .connectors-section .speak-btn { background: var(--green-light); color: var(--green); }
+
+  .speak-btn:hover { filter: brightness(0.9); transform: scale(1.05); }
+  .speak-btn svg { width: 15px; height: 15px; fill: currentColor; }
+
+  /* SOUND WAVE ANIMATION */
+  .sound-wave { display: none; align-items: center; gap: 2px; height: 16px; margin-right: 4px; }
+  .word-card.playing .sound-wave { display: flex; }
+  .word-card.playing .speak-btn-icon { display: none; }
+
+  .wave-bar {
+    width: 3px;
+    background: currentColor;
+    border-radius: 2px;
+    animation: wave 0.8s ease-in-out infinite;
+  }
+  .wave-bar:nth-child(2) { animation-delay: 0.1s; }
+  .wave-bar:nth-child(3) { animation-delay: 0.2s; }
+  .wave-bar:nth-child(4) { animation-delay: 0.1s; }
+
+  @keyframes wave {
+    0%, 100% { height: 4px; }
+    50% { height: 16px; }
+  }
+
+  /* NO RESULTS */
+  .no-results {
+    text-align: center;
+    padding: 3rem;
+    color: var(--muted);
+    font-size: 1rem;
+    display: none;
+  }
+  .no-results.visible { display: block; }
+  .no-results-icon { font-size: 3rem; margin-bottom: 1rem; display: block; }
+
+  /* TIPS BOX */
+  .tips-box {
+    background: #FFFBEB;
+    border: 1.5px solid #F6CC50;
+    border-radius: 14px;
+    padding: 1rem 1.4rem;
+    margin-top: 2rem;
+    display: flex;
+    align-items: flex-start;
+    gap: 0.8rem;
+    font-size: 0.88rem;
+    color: #6B5000;
+    line-height: 1.6;
+  }
+
+  .tips-box .bulb { font-size: 1.5rem; flex-shrink: 0; }
+
+  /* VOLUME CONTROL */
+  .voice-settings {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 1rem;
+    margin: 1.5rem auto;
+    padding: 0.8rem 1.5rem;
+    background: white;
+    border-radius: 100px;
+    border: 1.5px solid var(--border);
+    max-width: 360px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+  }
+
+  .voice-settings label {
+    font-size: 0.85rem;
+    color: var(--muted);
+    white-space: nowrap;
+  }
+
+  .voice-settings input[type=range] { flex: 1; accent-color: var(--gold); }
+
+  /* SCROLLBAR */
+  ::-webkit-scrollbar { width: 6px; }
+  ::-webkit-scrollbar-track { background: transparent; }
+  ::-webkit-scrollbar-thumb { background: rgba(180,160,80,0.3); border-radius: 3px; }
+
+  /* RESPONSIVE */
+  @media (max-width: 600px) {
+    .word-grid { grid-template-columns: repeat(2, 1fr); }
+    header { padding: 2rem 1.5rem 1.5rem; }
+  }
+
+  @media (max-width: 380px) {
+    .word-grid { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-title">أُسَاعِدُ أُمِّي</div>
+  <div class="header-subtitle">قَامُوسُ الصَّفِّ السَّابِعِ لِغَيْرِ النَّاطِقِينَ بِالعَرَبِيَّةِ</div>
+  <div class="header-badge">🔊 قَامُوسٌ نَاطِقٌ تَفَاعُلِيٌّ</div>
+</header>
+
+<div class="search-container">
+  <input type="text" class="search-input" id="searchInput" placeholder="ابْحَثْ عَنْ كَلِمَةٍ..." oninput="handleSearch(this.value)" />
+  <span class="search-icon">🔍</span>
+</div>
+
+<div class="voice-settings">
+  <span>🔊</span>
+  <label>سُرْعَةُ الصَّوْتِ</label>
+  <input type="range" id="rateSlider" min="0.5" max="1.5" step="0.1" value="0.85" />
+</div>
+
+<div class="tabs-wrapper">
+  <div class="tabs" id="tabs">
+    <button class="tab-btn active" data-tab="nouns" onclick="showTab('nouns')">
+      <span class="tab-icon">📚</span> الأَسْمَاءُ
+    </button>
+    <button class="tab-btn" data-tab="verbs" onclick="showTab('verbs')">
+      <span class="tab-icon">⚡</span> الأَفْعَالُ
+    </button>
+    <button class="tab-btn" data-tab="adjectives" onclick="showTab('adjectives')">
+      <span class="tab-icon">🌟</span> الصِّفَاتُ
+    </button>
+    <button class="tab-btn" data-tab="opinions" onclick="showTab('opinions')">
+      <span class="tab-icon">💬</span> عِبَارَاتُ الرَّأْيِ
+    </button>
+    <button class="tab-btn" data-tab="connectors" onclick="showTab('connectors')">
+      <span class="tab-icon">🔗</span> أَدَوَاتُ الرَّبْطِ
+    </button>
+  </div>
+</div>
+
+<div class="main">
+  <div id="no-results" class="no-results">
+    <span class="no-results-icon">🔍</span>
+    لَمْ يُعْثَرْ عَلَى نَتَائِجَ لِبَحْثِكَ
+  </div>
+
+  <!-- NOUNS SECTION -->
+  <div class="section active nouns-section" id="nouns">
+    <div class="section-header nouns">
+      <span class="section-header-icon">📚</span>
+      <div>
+        <h2>الأَسْمَاءُ (Nouns)</h2>
+        <p>اضْغَطْ عَلَى أَيِّ كَلِمَةٍ لِتَسْمَعَهَا بِصَوْتٍ عَرَبِيٍّ</p>
+      </div>
+    </div>
+    <div class="word-grid" id="nouns-grid"></div>
+  </div>
+
+  <!-- VERBS SECTION -->
+  <div class="section verbs-section" id="verbs">
+    <div class="section-header verbs">
+      <span class="section-header-icon">⚡</span>
+      <div>
+        <h2>الأَفْعَالُ (Verbs)</h2>
+        <p>أَفْعَالٌ تُسْتَخْدَمُ فِي المَنْزِلِ</p>
+      </div>
+    </div>
+    <div class="word-grid" id="verbs-grid"></div>
+  </div>
+
+  <!-- ADJECTIVES SECTION -->
+  <div class="section adjectives-section" id="adjectives">
+    <div class="section-header adjectives">
+      <span class="section-header-icon">🌟</span>
+      <div>
+        <h2>الصِّفَاتُ (Adjectives)</h2>
+        <p>صِفَاتٌ تَصِفُ الأَشْخَاصَ وَالأَشْيَاءَ</p>
+      </div>
+    </div>
+    <div class="word-grid" id="adjectives-grid"></div>
+  </div>
+
+  <!-- OPINIONS SECTION -->
+  <div class="section opinions-section" id="opinions">
+    <div class="section-header opinions">
+      <span class="section-header-icon">💬</span>
+      <div>
+        <h2>عِبَارَاتُ الرَّأْيِ (Expressing Opinion)</h2>
+        <p>تَعَلَّمْ كَيْفَ تُعَبِّرُ عَنْ رَأْيِكَ</p>
+      </div>
+    </div>
+    <div class="word-grid" id="opinions-grid"></div>
+  </div>
+
+  <!-- CONNECTORS SECTION -->
+  <div class="section connectors-section" id="connectors">
+    <div class="section-header connectors">
+      <span class="section-header-icon">🔗</span>
+      <div>
+        <h2>أَدَوَاتُ الرَّبْطِ (Connectors)</h2>
+        <p>كَلِمَاتٌ تَرْبِطُ الجُمَلَ بَعْضَهَا بِبَعْضٍ</p>
+      </div>
+    </div>
+    <div class="word-grid" id="connectors-grid"></div>
+  </div>
+
+  <div class="tips-box">
+    <span class="bulb">💡</span>
+    <span><strong>نَصِيحَةٌ:</strong> اسْتَخْدِمِ الكَلِمَاتِ لِتَكْوِينِ وَفِقْرَاتٍ أَثْنَاءَ الكِتَابَةِ وَالتَّحَدُّثِ لِتَطْوِيرِ مَهَارَاتِكَ فِي اللُّغَةِ العَرَبِيَّةِ. اضْغَطْ عَلَى الكَلِمَةِ مَرَّتَيْنِ لِتَسْمَعَهَا بِوُضُوحٍ!</span>
+  </div>
+</div>
+
+<script>
+const WORDS = {
+  nouns: [
+    { ar: "غُرْفَةٌ / غُرَفٌ", en: "Room / Rooms", emoji: "🛏️", example: "أُنَظِّفُ غُرْفَتِي كُلَّ يَوْمٍ." },
+    { ar: "المَطْبَخُ", en: "Kitchen", emoji: "🍳", example: "أُسَاعِدُ أُمِّي فِي المَطْبَخِ." },
+    { ar: "الفِرَاشُ", en: "Bed", emoji: "🛏️", example: "أُرَتِّبُ الفِرَاشَ كُلَّ صَبَاحٍ." },
+    { ar: "اللُّعَبُ", en: "Toys", emoji: "🧸", example: "أَضَعُ اللُّعَبَ فِي مَكَانِهَا." },
+    { ar: "الطَّاوِلَةُ", en: "Table", emoji: "🪑", example: "أَمْسَحُ الطَّاوِلَةَ بَعْدَ الأَكْلِ." },
+    { ar: "الكُتُبُ", en: "Books", emoji: "📚", example: "أُرَتِّبُ الكُتُبَ عَلَى الرَّفِّ." },
+    { ar: "تَعَاوُنٌ", en: "Cooperation", emoji: "🤝", example: "التَّعَاوُنُ مَعَ الأُسْرَةِ مُهِمٌّ." },
+    { ar: "الحَقِيبَةُ", en: "Bag", emoji: "🎒", example: "أَضَعُ كُتُبِي فِي الحَقِيبَةِ." },
+    { ar: "طَبَقٌ / أَطْبَاقٌ", en: "Plate / Plates", emoji: "🍽️", example: "أُرَتِّبُ الأَطْبَاقَ عَلَى المَائِدَةِ." },
+    { ar: "الحُبُّ", en: "Love", emoji: "❤️", example: "أُحِبُّ أُمِّي كَثِيرًا." },
+    { ar: "الرِّعَايَةُ", en: "Care", emoji: "🫶", example: "أُمِّي تَهْتَمُّ بِرِعَايَتِنَا." },
+    { ar: "أَشْكَالٌ", en: "Shapes", emoji: "🔷", example: "أَرْسُمُ أَشْكَالًا هَنْدَسِيَّةً." },
+    { ar: "الإِنْسَانُ", en: "Human Being", emoji: "👤", example: "الإِنْسَانُ مَدَنِيٌّ بِطَبْعِهِ." },
+    { ar: "مَصْدَرٌ", en: "Source", emoji: "💡", example: "الأُمُّ مَصْدَرُ الحَنَانِ." },
+    { ar: "تَقْدِيرٌ / اِحْتِرَامٌ", en: "Respect", emoji: "🏅", example: "نُقَدِّرُ جُهُودَ أُمِّنَا." },
+    { ar: "مَسْؤُولٌ", en: "Responsible", emoji: "✅", example: "أَكُونُ مَسْؤُولًا عَنْ غُرْفَتِي." },
+    { ar: "سَهْلٌ / صَعْبٌ", en: "Easy / Difficult", emoji: "⚖️", example: "الواجب سَهْلٌ إذا درستُ جيداً." },
+    { ar: "الطَّبِيعِيُّ", en: "Natural", emoji: "🌿", example: "الحَنَانُ أَمْرٌ طَبِيعِيٌّ فِي الأُسْرَةِ." },
+    { ar: "إِظْهَارٌ", en: "Showing", emoji: "📢", example: "إِظْهَارُ المَحَبَّةِ مُهِمٌّ." },
+    { ar: "طَاقَةٌ", en: "Energy", emoji: "⚡", example: "لَدَيَّ طَاقَةٌ لِمُسَاعَدَةِ أُمِّي." },
+    { ar: "خَلِيَّةٌ", en: "Cell", emoji: "🔬", example: "الخَلِيَّةُ وَحْدَةُ الحَيَاةِ الأَسَاسِيَّةُ." },
+    { ar: "النَّحْلُ", en: "Bees", emoji: "🐝", example: "النَّحْلُ يَعِيشُ فِي مُجْتَمَعٍ مُنَظَّمٍ." },
+    { ar: "قَلْبٌ", en: "Heart", emoji: "❤️", example: "الأُمُّ قَلْبُ الأُسْرَةِ." },
+    { ar: "دُونَ شَكٍّ", en: "Without Doubt", emoji: "✔️", example: "هِيَ دُونَ شَكٍّ أَفْضَلُ أُمٍّ." },
+  ],
+  verbs: [
+    { ar: "أُسَاعِدُ", en: "I Help", emoji: "🤝", example: "أُسَاعِدُ أُمِّي فِي تَرْتِيبِ المَنْزِلِ." },
+    { ar: "أُرَتِّبُ", en: "I Arrange", emoji: "📦", example: "أُرَتِّبُ غُرْفَتِي كُلَّ يَوْمٍ." },
+    { ar: "أُنَظِّفُ", en: "I Clean", emoji: "🧹", example: "أُنَظِّفُ المَطْبَخَ بَعْدَ الطَّعَامِ." },
+    { ar: "أَضَعُ", en: "I Put", emoji: "📥", example: "أَضَعُ الكُتُبَ فِي حَقِيبَتِي." },
+    { ar: "أَغْسِلُ", en: "I Wash", emoji: "🫧", example: "أَغْسِلُ الأَطْبَاقَ بَعْدَ الأَكْلِ." },
+    { ar: "أَلْمَعُ", en: "I Polish", emoji: "✨", example: "أَلْمَعُ الأَثَاثَ حَتَّى يَلْمَعَ." },
+    { ar: "أَكْنُسُ", en: "I Sweep", emoji: "🧺", example: "أَكْنُسُ الأَرْضِيَّةَ كُلَّ صَبَاحٍ." },
+    { ar: "تُرَبِّي", en: "She Educates", emoji: "👩‍🏫", example: "أُمِّي تُرَبِّينَا عَلَى حُسْنِ الأَخْلَاقِ." },
+    { ar: "تَهْتَمُّ", en: "She Cares", emoji: "💗", example: "أُمِّي تَهْتَمُّ بِصِحَّتِنَا دَائِمًا." },
+    { ar: "يُوَفِّرُ", en: "Provides", emoji: "🏠", example: "أَبِي يُوَفِّرُ لَنَا كُلَّ احْتِيَاجَاتِنَا." },
+    { ar: "تَلْمَسُ", en: "Touches", emoji: "🖐️", example: "الأُمُّ تَلْمَسُ قَلْبَنَا بِحُبِّهَا." },
+    { ar: "تَتَذَمَّرُ", en: "Complains", emoji: "😤", example: "لَا أَتَذَمَّرُ عِنْدَ مُسَاعَدَةِ أُمِّي." },
+  ],
+  adjectives: [
+    { ar: "مُتَعَاوِنٌ / مُتَعَاوِنَةٌ", en: "Cooperative", emoji: "🤝", example: "أَنَا وَلَدٌ مُتَعَاوِنٌ فِي البَيْتِ." },
+    { ar: "مَسْؤُولٌ / مَسْؤُولَةٌ", en: "Responsible", emoji: "✅", example: "أَكُونُ طَالِبًا مَسْؤُولًا." },
+    { ar: "نَشِيطٌ / نَشِيطَةٌ", en: "Active", emoji: "🏃", example: "أَنَا نَشِيطٌ فِي عَمَلِي." },
+    { ar: "مُطِيعٌ / مُطِيعَةٌ", en: "Obedient", emoji: "😊", example: "أَنَا وَلَدٌ مُطِيعٌ لِوَالِدَيَّ." },
+    { ar: "نَظِيفٌ / نَظِيفَةٌ", en: "Clean", emoji: "✨", example: "غُرْفَتِي نَظِيفَةٌ دَائِمًا." },
+    { ar: "مُرَتَّبٌ / مُرَتَّبَةٌ", en: "Tidy", emoji: "📦", example: "مَكْتَبِي مُرَتَّبٌ جِدًّا." },
+    { ar: "مُتْعِبٌ / مُتْعِبَةٌ", en: "Tiring", emoji: "😓", example: "التَّنْظِيفُ مُتْعِبٌ لَكِنَّهُ مُفِيدٌ." },
+    { ar: "مُفِيدٌ / مُفِيدَةٌ", en: "Useful", emoji: "💡", example: "المُسَاعَدَةُ فِي البَيْتِ عَادَةٌ مُفِيدَةٌ." },
+    { ar: "سَعِيدٌ / سَعِيدَةٌ", en: "Happy", emoji: "😄", example: "أَنَا سَعِيدٌ حِينَ أُسَاعِدُ أُمِّي." },
+    { ar: "فَخُورٌ / فَخُورَةٌ", en: "Proud", emoji: "🏆", example: "أُمِّي فَخُورَةٌ بِي عِنْدَمَا أُسَاعِدُهَا." },
+  ],
+  opinions: [
+    { ar: "فِي رَأْيِي", en: "In My Opinion", emoji: "💭", example: "فِي رَأْيِي، المُسَاعَدَةُ وَاجِبٌ." },
+    { ar: "أَنَا أَرَى", en: "I See / I View", emoji: "👁️", example: "أَنَا أَرَى أَنَّ الأُسْرَةَ مُهِمَّةٌ." },
+    { ar: "أَنَا أَعْتَقِدُ", en: "I Believe", emoji: "🧠", example: "أَنَا أَعْتَقِدُ أَنَّ الأُمَّ بَطَلَةٌ." },
+    { ar: "أَنَا أَظُنُّ", en: "I Think / I Guess", emoji: "❓", example: "أَنَا أَظُنُّ أَنَّ ذَلِكَ صَحِيحٌ." },
+    { ar: "مِنْ وَجْهَةِ نَظَرِي", en: "From My Point of View", emoji: "🔭", example: "مِنْ وَجْهَةِ نَظَرِي، يَجِبُ المُسَاعَدَةُ." },
+    { ar: "بِالنِّسْبَةِ لِي", en: "As For Me", emoji: "🙋", example: "بِالنِّسْبَةِ لِي، الأُسْرَةُ أَوَّلًا." },
+    { ar: "أَنَا أُوَافِقُ", en: "I Agree", emoji: "👍", example: "أَنَا أُوَافِقُ عَلَى هَذِهِ الفِكْرَةِ." },
+    { ar: "أَنَا لَا أُوَافِقُ", en: "I Disagree", emoji: "👎", example: "أَنَا لَا أُوَافِقُ عَلَى اللَّامُبَالَاةِ." },
+    { ar: "أَشْعُرُ أَنَّ", en: "I Feel That", emoji: "💗", example: "أَشْعُرُ أَنَّ أُمِّي تُحِبُّنِي كَثِيرًا." },
+    { ar: "فِي حَقِيقَةِ الأَمْرِ", en: "In Fact / Actually", emoji: "❕", example: "فِي حَقِيقَةِ الأَمْرِ، المُسَاعَدَةُ سَهْلَةٌ." },
+  ],
+  connectors: [
+    { ar: "بَيْنَمَا", en: "While", emoji: "⏱️", example: "بَيْنَمَا كَانَتْ أُمِّي تَطْبُخُ، أُنَظِّفُ." },
+    { ar: "ثُمَّ", en: "Then", emoji: "➡️", example: "أَكْنُسُ ثُمَّ أَمْسَحُ الأَرْضَ." },
+    { ar: "بَعْدَ ذَلِكَ", en: "After That", emoji: "📅", example: "أَتَعَشَّى بَعْدَ ذَلِكَ أَغْسِلُ الأَطْبَاقَ." },
+    { ar: "وَ", en: "And", emoji: "➕", example: "أُسَاعِدُ أُمِّي وَأَبِي فِي البَيْتِ." },
+    { ar: "فَ", en: "So / Then", emoji: "↩️", example: "أَتْعَبَتْ أُمِّي فَسَاعَدْتُهَا." },
+    { ar: "لِأَنَّ", en: "Because", emoji: "❓", example: "أُسَاعِدُهَا لِأَنَّهَا تَتْعَبُ كَثِيرًا." },
+    { ar: "لِذَلِكَ", en: "Therefore", emoji: "🎯", example: "تَعِبَتْ أُمِّي لِذَلِكَ سَاعَدْتُهَا." },
+    { ar: "لَكِنْ", en: "But", emoji: "❌", example: "العَمَلُ صَعْبٌ لَكِنَّهُ مُفِيدٌ." },
+    { ar: "قَبْلَ أَنْ", en: "Before", emoji: "⏰", example: "أُرَتِّبُ الغُرْفَةَ قَبْلَ أَنْ أَنَامَ." },
+    { ar: "أَوْ", en: "Or", emoji: "↔️", example: "أَكْنُسُ الأَرْضَ أَوْ أَمْسَحُ الطَّاوِلَةَ." },
+  ],
+};
+
+let currentTab = 'nouns';
+let speaking = false;
+
+function buildCards(words, containerId, sectionClass) {
+  const grid = document.getElementById(containerId);
+  grid.innerHTML = '';
+  words.forEach((w, i) => {
+    const card = document.createElement('div');
+    card.className = 'word-card';
+    card.dataset.ar = w.ar;
+    card.dataset.en = w.en.toLowerCase();
+    card.dataset.index = i;
+    card.dataset.section = sectionClass;
+    card.innerHTML = `
+      <span class="word-emoji">${w.emoji}</span>
+      <span class="word-arabic">${w.ar}</span>
+      <span class="word-english">${w.en}</span>
+      <div class="word-example">${w.example}</div>
+      <button class="speak-btn" onclick="event.stopPropagation(); speakWord('${w.ar.replace(/'/g,"\\'")}', this.closest('.word-card'))">
+        <span class="speak-btn-icon">
+          <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02z"/></svg>
+        </span>
+        <span class="sound-wave">
+          <span class="wave-bar"></span>
+          <span class="wave-bar"></span>
+          <span class="wave-bar"></span>
+          <span class="wave-bar"></span>
+        </span>
+        اِسْتَمِعْ
+      </button>
+    `;
+    card.onclick = () => speakWord(w.ar, card);
+    grid.appendChild(card);
+  });
+}
+
+buildCards(WORDS.nouns, 'nouns-grid', 'nouns');
+buildCards(WORDS.verbs, 'verbs-grid', 'verbs');
+buildCards(WORDS.adjectives, 'adjectives-grid', 'adjectives');
+buildCards(WORDS.opinions, 'opinions-grid', 'opinions');
+buildCards(WORDS.connectors, 'connectors-grid', 'connectors');
+
+let voicesReady = false;
+let cachedArabicVoice = null;
+
+function getBestArabicVoice() {
+  if (cachedArabicVoice) return cachedArabicVoice;
+  const voices = window.speechSynthesis.getVoices();
+  const ARABIC_PREF = [
+    'Majed', 'Maged', 'Tarik', 'Layla', 'Mariam',
+    'Male', 'ar-SA', 'ar-EG', 'ar-AE'
+  ];
+  for (const kw of ARABIC_PREF) {
+    const v = voices.find(v => v.lang.startsWith('ar') && (v.name.includes(kw) || v.lang === kw));
+    if (v) { cachedArabicVoice = v; return v; }
+  }
+  const any = voices.find(v => v.lang.startsWith('ar'));
+  if (any) { cachedArabicVoice = any; return any; }
+  return null;
+}
+
+function cleanForSpeech(text) {
+  return text
+    .split(/\s*[\/|،,]\s*/)[0]
+    .replace(/[()]/g, '')
+    .replace(/\s+/g, ' ')
+    .trim();
+}
+
+function doSpeak(text, card, voice) {
+  const rate = parseFloat(document.getElementById('rateSlider').value);
+  const utt = new SpeechSynthesisUtterance(cleanForSpeech(text));
+  utt.lang = 'ar-SA';
+  utt.rate = rate;
+  utt.pitch = 1.05;
+  utt.volume = 1.0;
+  if (voice) utt.voice = voice;
+  utt.onend  = () => card.classList.remove('playing');
+  utt.onerror = (e) => { console.warn('TTS error', e.error); card.classList.remove('playing'); };
+  window.speechSynthesis.cancel();
+  window.speechSynthesis.speak(utt);
+}
+
+function speakWord(text, card) {
+  if (!('speechSynthesis' in window)) {
+    alert('المتصفح لا يدعم قراءة النص. جرب Chrome أو Edge أو Safari.');
+    return;
+  }
+  document.querySelectorAll('.word-card.playing').forEach(c => c.classList.remove('playing'));
+  card.classList.add('playing');
+
+  const voice = getBestArabicVoice();
+  if (voice) {
+    doSpeak(text, card, voice);
+  } else {
+    window.speechSynthesis.onvoiceschanged = () => {
+      cachedArabicVoice = null;
+      const v2 = getBestArabicVoice();
+      doSpeak(text, card, v2);
+      window.speechSynthesis.onvoiceschanged = null;
+    };
+    window.speechSynthesis.getVoices();
+    setTimeout(() => {
+      if (card.classList.contains('playing')) {
+        doSpeak(text, card, getBestArabicVoice());
+      }
+    }, 400);
+  }
+}
+
+function showTab(tab) {
+  currentTab = tab;
+  document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById(tab).classList.add('active');
+  document.querySelector(`[data-tab="${tab}"]`).classList.add('active');
+  document.getElementById('searchInput').value = '';
+  document.getElementById('no-results').classList.remove('visible');
+  document.querySelectorAll(`#${tab}-grid .word-card`).forEach(c => c.style.display = '');
+}
+
+function handleSearch(query) {
+  const q = query.trim().toLowerCase();
+  let anyVisible = false;
+
+  document.querySelectorAll('.tab-btn').forEach(btn => {
+    const tab = btn.dataset.tab;
+    const grid = document.getElementById(tab + '-grid');
+    const cards = grid.querySelectorAll('.word-card');
+    let tabVisible = 0;
+    cards.forEach(card => {
+      const match = !q || card.dataset.ar.includes(q) || card.dataset.en.includes(q);
+      card.style.display = match ? '' : 'none';
+      if (match) tabVisible++;
+    });
+    if (tabVisible > 0) anyVisible = true;
+    if (q) {
+      const section = document.getElementById(tab);
+      if (tabVisible > 0) {
+        section.classList.add('active');
+      } else {
+        section.classList.remove('active');
+      }
+    }
+  });
+
+  if (q) {
+    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+    document.getElementById('no-results').classList.toggle('visible', !anyVisible);
+  } else {
+    showTab(currentTab);
+  }
+}
+
+window.speechSynthesis.onvoiceschanged = () => {
+  cachedArabicVoice = null;
+  getBestArabicVoice();
+};
+getBestArabicVoice();
+</script>
+</body>
+</html>
